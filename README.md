@@ -112,6 +112,10 @@ FilamentLogViewer::make()
     ->pollingTime(null); // Set to null to disable polling
 ```
 
+### Parser Package
+
+Default log parsing is powered by [`achyutn/laravel-log-parser`](https://github.com/achyutkneupane/laravel-log-parser), a Laravel package shared across viewer versions. Stack traces are extracted through the parser package's default stack trace parser.
+
 ## Laravel Compatibility
 
 The plugin fully supports Laravel 11 and newer. Older versions, such as Laravel 10, may have limitations due to

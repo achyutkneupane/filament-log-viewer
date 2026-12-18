@@ -14,7 +14,7 @@ final class LogViewerProvider extends BaseServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(
-            dirname(__DIR__).'/src/config/filament-log-viewer.php',
+            __DIR__.'/../src/config/filament-log-viewer.php',
             'filament-log-viewer'
         );
     }
@@ -25,11 +25,11 @@ final class LogViewerProvider extends BaseServiceProvider
     public function boot(): void
     {
         $this->loadViewsFrom(
-            dirname(__DIR__).'/src/resources/views',
+            __DIR__.'/../src/resources/views',
             'filament-log-viewer'
         );
         $this->publishes([
-            dirname(__DIR__).'/src/config/filament-log-viewer.php' => config_path('filament-log-viewer.php'),
+            __DIR__.'/../src/config/filament-log-viewer.php' => config_path('filament-log-viewer.php'),
         ], 'filament-log-viewer-config');
     }
 }
