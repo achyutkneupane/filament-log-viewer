@@ -25,6 +25,7 @@ You are working in a Laravel app using `achyutn/filament-log-viewer` — a Filam
 - Customize navigation via `->navigationGroup()`, `->navigationIcon()` (string or `Heroicon` enum), `->navigationLabel()`, `->navigationSort()`, `->navigationUrl()`, and `->registerNavigation(false)` to hide it from the sidebar (`src/Traits/PluginVariables.php`, `src/Traits/HasLogViewerNavigation.php`).
 - Control access with `->authorize()`; never leave the viewer open to all users.
 - The table lives at `/logs` and supports log-level tabs, date/file filters, and a per-file clear dropdown.
+- Default log parsing is delivered by the plain PHP `achyutn/laravel-log-parser` package. Viewer parsers are thin wrappers that preserve contracts and map package `LogLevel` values to the viewer's Filament-aware `LogLevel`.
 - Every component is replaceable through a plugin override method by implementing its contract or extending the non-final default (`src/Traits/PluginVariables.php`).
 - A provider that can delete logs must implement `CanDeleteLogs`; read-only providers (Pail, cloud readers) omit it and the clear buttons are hidden automatically (`src/Contracts/CanDeleteLogs.php`).
 - `AchyutN\FilamentLogViewer\Model\Log` remains as a backward-compatible static facade delegating to the container-resolved `LogProvider`; prefer the contract in new code (`src/Model/Log.php`).
@@ -115,6 +116,7 @@ Available log levels: `error`, `warning`, `critical`, `alert`, `emergency`, `inf
 - Missing `authorize()` — exposes logs to all users including customers.
 - Implementing `CanDeleteLogs` on a read-only provider — shows misleading clear buttons.
 - Calling `Log::getRows()` and other `Log::` statics in new code — prefer the `LogProvider` contract or a plugin override.
+- Duplicating parser logic inside the viewer — extend the viewer parser wrappers or use `achyutn/laravel-log-parser` directly.
 - Overriding a default class without respecting its non-final, `protected`-hook convention.
 - Setting very large `max_log_file_size` without considering memory constraints.
 
