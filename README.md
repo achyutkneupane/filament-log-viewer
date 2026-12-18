@@ -203,6 +203,12 @@ FilamentLogViewer::make()
 
 Both accept a closure. Leaving `recordActionsPosition()` unset (or `null`) keeps the table's default, including any app-wide `Table::configureUsing()` position.
 
+### Parser Package
+
+Default log parsing is powered by [`achyutn/laravel-log-parser`](https://github.com/achyutkneupane/laravel-log-parser). The parser package is a plain PHP package that can be used anywhere without Filament or Laravel.
+
+The default parser classes in this viewer (`FileLogParser`, `DefaultMailParser`, and `DefaultStackTraceParser`) extend the parser package classes and map parsed log levels back to the viewer's Filament-aware `LogLevel` enum. Existing parser overrides therefore remain compatible, while parser logic lives in one reusable place.
+
 ### Swapping Components
 
 Every component is replaceable through the plugin — either by implementing its contract interface or by extending the default implementation:
