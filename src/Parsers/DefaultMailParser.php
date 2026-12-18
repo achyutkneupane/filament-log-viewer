@@ -6,8 +6,8 @@ namespace AchyutN\FilamentLogViewer\Parsers;
 
 use AchyutN\FilamentLogViewer\Contracts\MailParser;
 use AchyutN\FilamentLogViewer\Enums\LogLevel;
-use Achyutn\LaravelLogParser\Enums\LogLevel as PackageLogLevel;
-use Achyutn\LaravelLogParser\Parsers\DefaultMailParser as PackageDefaultMailParser;
+use AchyutN\LaravelLogParser\Enums\LogLevel as PackageLogLevel;
+use AchyutN\LaravelLogParser\Parsers\DefaultMailParser as PackageDefaultMailParser;
 
 class DefaultMailParser extends PackageDefaultMailParser implements MailParser
 {

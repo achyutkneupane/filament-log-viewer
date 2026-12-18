@@ -18,7 +18,7 @@ These examples customize the non-provider contracts of `achyutn/filament-log-vie
 
 > Parsers and providers exchange rows as the `LogRow` array shape (`date`, `env`, `log_level`, `message`, `description`, `context`, `raw_stack`, `has_stack`, `mail`, `file`). The table columns and modal schemas read those exact keys. For a fully custom DTO/object shape with your own table, see `references/custom-viewer.md`.
 
-> Default parser classes extend the plain PHP `achyutn/laravel-log-parser` implementations and map parsed levels to `AchyutN\FilamentLogViewer\Enums\LogLevel`. The custom examples below remain compatible. To reuse parsing outside the viewer, require `achyutn/laravel-log-parser` directly.
+> Default parser classes extend the Laravel package `achyutn/laravel-log-parser` implementations and map parsed levels to `AchyutN\FilamentLogViewer\Enums\LogLevel`. The custom examples below remain compatible. To reuse parsing outside the viewer, require `achyutn/laravel-log-parser` directly.
 
 ## Examples
 
@@ -218,7 +218,7 @@ FilamentLogViewer::make()->errorSchemaClass(MyErrorLogSchema::class);
 
 - Contracts: `src/Contracts/*`
 - Parsers: `src/Parsers/*` (thin wrappers over `achyutn/laravel-log-parser`)
-- Parser package contracts/parsers: `Achyutn\LaravelLogParser\Contracts\*`, `Achyutn\LaravelLogParser\Parsers\*`
+- Parser package contracts/parsers: `AchyutN\LaravelLogParser\Contracts\*`, `AchyutN\LaravelLogParser\Parsers\*`
 - Schemas: `src/Schema/*`
 - Page: `src/LogTable.php`
 - Skill: `resources/boost/skills/filament-log-viewer-development/SKILL.md`

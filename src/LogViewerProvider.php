@@ -8,9 +8,9 @@ use AchyutN\FilamentLogViewer\Contracts\LogParser;
 use AchyutN\FilamentLogViewer\Contracts\LogProvider;
 use AchyutN\FilamentLogViewer\Contracts\MailParser;
 use AchyutN\FilamentLogViewer\Contracts\StackTraceParser;
-use Achyutn\LaravelLogParser\Contracts\LogParser as PackageLogParser;
-use Achyutn\LaravelLogParser\Contracts\MailParser as PackageMailParser;
-use Achyutn\LaravelLogParser\Contracts\StackTraceParser as PackageStackTraceParser;
+use AchyutN\LaravelLogParser\Contracts\LogParser as PackageLogParser;
+use AchyutN\LaravelLogParser\Contracts\MailParser as PackageMailParser;
+use AchyutN\LaravelLogParser\Contracts\StackTraceParser as PackageStackTraceParser;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
 

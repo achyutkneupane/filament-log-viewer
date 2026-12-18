@@ -7,13 +7,13 @@ use AchyutN\FilamentLogViewer\Enums\LogLevel as ViewerLogLevel;
 use AchyutN\FilamentLogViewer\Parsers\DefaultMailParser;
 use AchyutN\FilamentLogViewer\Parsers\DefaultStackTraceParser;
 use AchyutN\FilamentLogViewer\Parsers\FileLogParser;
-use Achyutn\LaravelLogParser\Contracts\LogParser as PackageLogParser;
-use Achyutn\LaravelLogParser\Contracts\MailParser as PackageMailParser;
-use Achyutn\LaravelLogParser\Contracts\StackTraceParser as PackageStackTraceParser;
-use Achyutn\LaravelLogParser\Enums\LogLevel as PackageLogLevel;
-use Achyutn\LaravelLogParser\Parsers\DefaultMailParser as PackageDefaultMailParser;
-use Achyutn\LaravelLogParser\Parsers\DefaultStackTraceParser as PackageDefaultStackTraceParser;
-use Achyutn\LaravelLogParser\Parsers\FileLogParser as PackageFileLogParser;
+use AchyutN\LaravelLogParser\Contracts\LogParser as PackageLogParser;
+use AchyutN\LaravelLogParser\Contracts\MailParser as PackageMailParser;
+use AchyutN\LaravelLogParser\Contracts\StackTraceParser as PackageStackTraceParser;
+use AchyutN\LaravelLogParser\Enums\LogLevel as PackageLogLevel;
+use AchyutN\LaravelLogParser\Parsers\DefaultMailParser as PackageDefaultMailParser;
+use AchyutN\LaravelLogParser\Parsers\DefaultStackTraceParser as PackageDefaultStackTraceParser;
+use AchyutN\LaravelLogParser\Parsers\FileLogParser as PackageFileLogParser;
 
 it('delegates viewer parser classes to package implementations', function () {
     $fileParser = new FileLogParser(new DefaultMailParser, new DefaultStackTraceParser);
@@ -49,7 +49,9 @@ it('maps package log levels to viewer log levels', function () {
 });
 
 it('preserves mail date timezone formatting through the viewer wrapper', function () {
-    $parser = new DefaultMailParser('Asia/Kathmandu');
+    config(['app.timezone' => 'Asia/Kathmandu']);
+
+    $parser = new DefaultMailParser;
     $raw = implode("\n", [
         'From: Achyut <achyut@example.com>',
         'To: Someone <someone@example.com>',
