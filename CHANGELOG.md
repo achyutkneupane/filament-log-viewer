@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.6.0 - 2026-12-18
+
+### What's Changed
+
+* feat: configurable record actions grouping and position by @jeffersongoncalves in https://github.com/achyutkneupane/filament-log-viewer/pull/135
+* feat: implements new parser package for log parsing by @achyutkneupane in https://github.com/achyutkneupane/filament-log-viewer/pull/136
+
+**Full Changelog**: https://github.com/achyutkneupane/filament-log-viewer/compare/v2.5.0...v2.6.0
+
 ## v2.5.0 - 2026-09-12
 
 ### What's Changed
