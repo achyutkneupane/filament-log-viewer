@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace AchyutN\FilamentLogViewer\Contracts;
 
+use AchyutN\LaravelLogParser\Contracts\StackTraceParser as PackageStackTraceParser;
+
 /**
  * @phpstan-type StackTrace array{trace: string}
  */
-interface StackTraceParser
+interface StackTraceParser extends PackageStackTraceParser
 {
     /**
      * @return list<StackTrace>

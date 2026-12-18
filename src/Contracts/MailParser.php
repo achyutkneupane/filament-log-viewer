@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AchyutN\FilamentLogViewer\Contracts;
 
 use AchyutN\FilamentLogViewer\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Contracts\MailParser as PackageMailParser;
 
 /**
  * @phpstan-type LogRow array{
@@ -28,7 +29,7 @@ use AchyutN\FilamentLogViewer\Enums\LogLevel;
  *     sent_date: string
  * }
  */
-interface MailParser
+interface MailParser extends PackageMailParser
 {
     /**
      * @param  array{date: string, env: string, message: string}  $mailLine

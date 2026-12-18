@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AchyutN\FilamentLogViewer\Contracts;
 
 use AchyutN\FilamentLogViewer\Enums\LogLevel;
+use AchyutN\LaravelLogParser\Contracts\LogParser as PackageLogParser;
 use Generator;
 
 /**
@@ -21,7 +22,7 @@ use Generator;
  *     file: string
  * }
  */
-interface LogParser
+interface LogParser extends PackageLogParser
 {
     /**
      * @return Generator<int, LogRow>
