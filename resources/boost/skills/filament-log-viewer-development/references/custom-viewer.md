@@ -39,6 +39,8 @@ Both routes reuse the same contracts and plugin override methods.
 
 Overrides are resolved through Laravel's service container (constructor dependencies auto-wire), and the plugin is a container singleton, so the classes apply app-wide rather than per-panel.
 
+> Default parsers delegate to the Laravel package `achyutn/laravel-log-parser` package. The viewer wrappers keep the `AchyutN\FilamentLogViewer` contracts and Filament-aware `LogLevel`; parser package types live under `AchyutN\LaravelLogParser`.
+
 ---
 
 ## Route A — keep the `LogRow` shape

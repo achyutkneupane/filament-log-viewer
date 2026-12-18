@@ -33,6 +33,7 @@
     ],
     "require": {
         "php": ">=8.2",
+        "achyutn/laravel-log-parser": "^1.0",
         "filament/filament": "^4.0",
         "phiki/phiki": "^2.0"
     },

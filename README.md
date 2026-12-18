@@ -189,6 +189,26 @@ FilamentLogViewer::make()
 
 Set `->registerNavigation(false)` if you want to hide Log Viewer from the sidebar while still linking to it directly (for example, from a custom dashboard action).
 
+### Record Actions
+
+By default, the row actions (view, view JSON, read mail, copy as Markdown) are rendered inline after the columns. You can group them into a dropdown and/or move them:
+
+```php
+use Filament\Tables\Enums\RecordActionsPosition;
+
+FilamentLogViewer::make()
+    ->groupRecordActions() // wrap them in a single ActionGroup dropdown
+    ->recordActionsPosition(RecordActionsPosition::BeforeColumns);
+```
+
+Both accept a closure. Leaving `recordActionsPosition()` unset (or `null`) keeps the table's default, including any app-wide `Table::configureUsing()` position.
+
+### Parser Package
+
+Default log parsing is powered by [`achyutn/laravel-log-parser`](https://github.com/achyutkneupane/laravel-log-parser). The parser package is a Laravel package shared across viewer versions.
+
+The default parser classes in this viewer (`FileLogParser`, `DefaultMailParser`, and `DefaultStackTraceParser`) extend the parser package classes and map parsed log levels back to the viewer's Filament-aware `LogLevel` enum. Existing parser overrides therefore remain compatible, while parser logic lives in one reusable place.
+
 ### Swapping Components
 
 Every component is replaceable through the plugin — either by implementing its contract interface or by extending the default implementation:

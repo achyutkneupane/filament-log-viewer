@@ -8,6 +8,9 @@ use AchyutN\FilamentLogViewer\Contracts\LogParser;
 use AchyutN\FilamentLogViewer\Contracts\LogProvider;
 use AchyutN\FilamentLogViewer\Contracts\MailParser;
 use AchyutN\FilamentLogViewer\Contracts\StackTraceParser;
+use AchyutN\LaravelLogParser\Contracts\LogParser as PackageLogParser;
+use AchyutN\LaravelLogParser\Contracts\MailParser as PackageMailParser;
+use AchyutN\LaravelLogParser\Contracts\StackTraceParser as PackageStackTraceParser;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
 
@@ -19,28 +22,28 @@ final class LogViewerProvider extends BaseServiceProvider
     public function boot(): void
     {
         $this->loadViewsFrom(
-            dirname(__DIR__).'/resources/views',
+            __DIR__.'/../resources/views',
             'filament-log-viewer'
         );
 
         $this->loadTranslationsFrom(
-            dirname(__DIR__).'/resources/lang',
+            __DIR__.'/../resources/lang',
             'filament-log-viewer'
         );
 
         $this->publishes([
-            dirname(__DIR__).'/resources/lang' => resource_path('lang/vendor/filament-log-viewer'),
+            __DIR__.'/../resources/lang' => resource_path('lang/vendor/filament-log-viewer'),
         ], 'filament-log-viewer-lang');
 
         $this->publishes([
-            dirname(__DIR__).'/config/filament-log-viewer.php' => config_path('filament-log-viewer.php'),
+            __DIR__.'/../config/filament-log-viewer.php' => config_path('filament-log-viewer.php'),
         ], 'filament-log-viewer-config');
     }
 
     public function register(): void
     {
         $this->mergeConfigFrom(
-            dirname(__DIR__).'/config/filament-log-viewer.php',
+            __DIR__.'/../config/filament-log-viewer.php',
             'filament-log-viewer'
         );
 
@@ -100,5 +103,9 @@ final class LogViewerProvider extends BaseServiceProvider
 
             return $stackTraceParser;
         });
+
+        $this->app->alias(LogParser::class, PackageLogParser::class);
+        $this->app->alias(MailParser::class, PackageMailParser::class);
+        $this->app->alias(StackTraceParser::class, PackageStackTraceParser::class);
     }
 }
