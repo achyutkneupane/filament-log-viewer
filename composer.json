@@ -11,6 +11,11 @@
             "AchyutN\\FilamentLogViewer\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "AchyutN\\FilamentLogViewer\\Tests\\": "tests/"
+        }
+    },
     "extra": {
         "laravel": {
             "providers": [
@@ -34,6 +39,10 @@
     },
     "require-dev": {
         "laravel/pint": "^1.23",
+        "orchestra/testbench": "^10.4",
+        "pestphp/pest": "^3.8",
+        "pestphp/pest-plugin-laravel": "^3.2",
+        "pestphp/pest-plugin-livewire": "^3.0",
         "rector/rector": "^2.1"
     },
     "scripts": {
