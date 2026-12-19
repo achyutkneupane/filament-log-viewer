@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.0 - 2026-12-19
+
+### What's Changed
+
+* feat: adds parser package in filament v3 log viewer by @achyutkneupane in https://github.com/achyutkneupane/filament-log-viewer/pull/137
+
+**Full Changelog**: https://github.com/achyutkneupane/filament-log-viewer/compare/v0.7...v0.8.0
+
 ## v1.12.0 - 2026-12-18
 
 ### What's Changed
